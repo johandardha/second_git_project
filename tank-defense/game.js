@@ -42,7 +42,7 @@ const MAP = [
   ".%...%...%...",
   "....#...#....",
   ".#.#.....#.#.",
-  ".#........#.."
+  "............."
 ];
 
 // ---- Game state ---------------------------------------------------
@@ -645,6 +645,7 @@ overlay.addEventListener('click', () => {
   if (state === 'gameover' || state === 'victory') initGame();
 });
 
-// Initial state
+// Initial state — build the arena so it renders behind the overlay
+buildMap();
 showOverlay('READY', 'Protect the Eagle from the tanks. Press Start.');
 requestAnimationFrame(loop);
