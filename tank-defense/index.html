@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tank Defense — Protect the Eagle</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <aside id="side">
+      <h1>🛡️ TANK<br />DEFENSE</h1>
+      <p class="tag">Protect the Eagle.</p>
+      <div class="panel">
+        <div class="row"><span>Score</span><b id="score">0</b></div>
+        <div class="row"><span>Wave</span><b id="wave">1</b></div>
+        <div class="row"><span>Lives</span><b id="lives">3</b></div>
+      </div>
+      <div class="panel controls">
+        <h3>Controls</h3>
+        <p><kbd>W A S D</kbd> / <kbd>↑←↓→</kbd> move</p>
+        <p><kbd>SPACE</kbd> fire</p>
+        <p><kbd>P</kbd> pause</p>
+        <p><kbd>R</kbd> restart</p>
+      </div>
+      <button id="startBtn">▶ Start</button>
+      <p id="hint" class="hint">Enemy tanks want to destroy your <b>Eagle</b> in the center. Stop them.</p>
+    </aside>
+    <main>
+      <div id="gameWrap">
+        <canvas id="game" width="624" height="624"></canvas>
+        <div id="overlay" class="hidden">
+          <div id="overlayBox">
+            <h2 id="overlayTitle">READY</h2>
+            <p id="overlaySub"></p>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+  <script src="game.js"></script>
+</body>
+</html>
