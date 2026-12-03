@@ -526,25 +526,77 @@ function drawTile(c, r, t) {
 function drawEagle() {
   if (!eagle.alive) return;
   const x = eagle.x, y = eagle.y;
-  ctx.fillStyle = '#3a3a3a';
+  const cx = x + TILE / 2;
+
+  // Red base like the Albanian flag
+  ctx.fillStyle = '#c8102e';
   ctx.fillRect(x + 4, y + 4, TILE - 8, TILE - 8);
-  ctx.fillStyle = '#f1c40f';
-  ctx.beginPath(); ctx.arc(x + TILE * 0.5, y + TILE * 0.3, 4, 0, Math.PI * 2); ctx.fill();
-  ctx.fillRect(x + TILE * 0.5, y + TILE * 0.3, TILE * 0.18, 8);
+  ctx.strokeStyle = '#8a0b20';
+  ctx.strokeRect(x + 4.5, y + 4.5, TILE - 9, TILE - 9);
+
+  ctx.fillStyle = '#0a0a0a';
+
+  // Central body + tail (tapering down)
   ctx.beginPath();
-  ctx.moveTo(x + TILE * 0.5, y + TILE * 0.42);
-  ctx.lineTo(x + TILE * 0.12, y + TILE * 0.82);
-  ctx.lineTo(x + TILE * 0.5, y + TILE * 0.64);
-  ctx.closePath(); ctx.fill();
+  ctx.moveTo(cx, y + 9);
+  ctx.lineTo(cx + 7, y + 13);
+  ctx.lineTo(cx + 5, y + 26);
+  ctx.lineTo(cx, y + 40); // tail tip
+  ctx.lineTo(cx - 5, y + 26);
+  ctx.lineTo(cx - 7, y + 13);
+  ctx.closePath();
+  ctx.fill();
+
+  // Left wing sweeping up and out
   ctx.beginPath();
-  ctx.moveTo(x + TILE * 0.5, y + TILE * 0.42);
-  ctx.lineTo(x + TILE * 0.88, y + TILE * 0.82);
-  ctx.lineTo(x + TILE * 0.5, y + TILE * 0.64);
-  ctx.closePath(); ctx.fill();
+  ctx.moveTo(cx - 6, y + 15);
+  ctx.lineTo(cx - 20, y + 8);
+  ctx.lineTo(cx - 25, y + 13);
+  ctx.lineTo(cx - 14, y + 18);
+  ctx.lineTo(cx - 27, y + 23);
+  ctx.lineTo(cx - 21, y + 28);
+  ctx.lineTo(cx - 8, y + 23);
+  ctx.closePath();
+  ctx.fill();
+
+  // Right wing (mirror)
+  ctx.beginPath();
+  ctx.moveTo(cx + 6, y + 15);
+  ctx.lineTo(cx + 20, y + 8);
+  ctx.lineTo(cx + 25, y + 13);
+  ctx.lineTo(cx + 14, y + 18);
+  ctx.lineTo(cx + 27, y + 23);
+  ctx.lineTo(cx + 21, y + 28);
+  ctx.lineTo(cx + 8, y + 23);
+  ctx.closePath();
+  ctx.fill();
+
+  // Left head + outward beak
+  ctx.beginPath();
+  ctx.arc(cx - 7, y + 11, 4.5, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.moveTo(cx - 10, y + 9);
+  ctx.lineTo(cx - 15, y + 6);
+  ctx.lineTo(cx - 10, y + 12);
+  ctx.closePath();
+  ctx.fill();
+
+  // Right head + outward beak
+  ctx.beginPath();
+  ctx.arc(cx + 7, y + 11, 4.5, 0, Math.PI * 2);
+  ctx.fill();
+  ctx.beginPath();
+  ctx.moveTo(cx + 10, y + 9);
+  ctx.lineTo(cx + 15, y + 6);
+  ctx.lineTo(cx + 10, y + 12);
+  ctx.closePath();
+  ctx.fill();
+
   ctx.fillStyle = '#fff';
   ctx.font = 'bold 8px sans-serif';
   ctx.textAlign = 'center';
-  ctx.fillText('EAGLE', x + TILE / 2, y + TILE - 7);
+  ctx.fillText('EAGLE', cx, y + TILE - 6);
 }
 
 function drawParticles() {
